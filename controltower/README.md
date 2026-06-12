@@ -90,3 +90,10 @@ final code were reviewed by the team. LLM inference at runtime uses **GitHub Mod
 - Capability tokens are HMAC-SHA256 signed, scope+tool bound, 15-minute expiry.
 - The tower never receives raw browsed content — only `content_sha256` + trust flags
   (clients scan content locally; `/api/scan` exposes the same scanner as a service).
+
+## Live demo
+
+- **Dashboard (start here):** https://dashboard-phi-ten-47.vercel.app — click **Run demo** to replay the full attack scenario
+- **Tower API:** https://controltower-xtke.onrender.com (`/api/metrics`, `/api/runs`)
+- Note: free-tier hosting — first request after idle can take ~60s to cold-start. The dashboard auto-falls back to a simulated feed if the tower is waking up; refresh after a minute for the LIVE badge.
+
