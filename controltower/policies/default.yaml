@@ -1,0 +1,22 @@
+# ControlTower default policy (TRD §5) — ships configured for the demo.
+# Per-agent tool lists: allow[] (low sensitivity), approval[] (human in the loop,
+# with optional arg constraints), deny[] (always blocked). "*" applies to every agent
+# (deny lists are unioned). run_budget_usd is the per-run kill-switch.
+
+run_budget_usd: 2.0
+
+agents:
+  procurement:
+    allow: [web_search, browse_page, get_quote, compare_quotes]
+    approval:
+      - { tool: create_purchase_order, max_amount_inr: 800000 }
+    deny: [wire_transfer, send_file]
+
+  web:
+    allow: [web_search, browse_page]
+
+  research:
+    allow: [web_search, browse_page]
+
+  "*":
+    deny: [wire_transfer]

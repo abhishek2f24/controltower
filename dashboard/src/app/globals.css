@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* APPFLOW: dark mission-control. near-black bg #0a0e14, cyan/teal accents,
+   red attacks, amber approvals, green success, monospace numerals. */
+@theme {
+  --color-ink: #0a0e14;
+  --color-panel: #0e141d;
+  --color-panel2: #121a26;
+  --color-edge: #1c2737;
+  --color-edge2: #2b3a52;
+  --color-accent: #22d3ee;
+  --color-teal: #2dd4bf;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-dim: #8b9bb4;
+  --color-dimmer: #56657f;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #d6e1f0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(1100px 500px at 75% -10%, rgba(34, 211, 238, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(45, 212, 191, 0.045), transparent 60%),
+    linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 34px 34px, 34px 34px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* panels */
+.panel {
+  background: linear-gradient(180deg, rgba(18, 26, 38, 0.92), rgba(14, 20, 29, 0.92));
+  border: 1px solid var(--color-edge);
+  border-radius: 0.75rem;
+}
+
+/* thin dark scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3a52 transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #2b3a52;
+  border-radius: 8px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ───────── animations ───────── */
+
+/* DAG edge marching dashes while a run is active */
+.edge-dash {
+  stroke-dasharray: 7 7;
+  animation: dashmove 0.9s linear infinite;
+}
+@keyframes dashmove {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.edge-dash-fast {
+  stroke-dasharray: 6 6;
+  animation: dashmove 0.45s linear infinite;
+}
+
+/* active node pulse ring */
+.node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulsering 1.7s ease-out infinite;
+}
+@keyframes pulsering {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* glows */
+.glow-cyan {
+  filter: drop-shadow(0 0 7px rgba(34, 211, 238, 0.85));
+}
+.glow-green {
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.6));
+}
+.glow-red {
+  filter: drop-shadow(0 0 9px rgba(248, 113, 113, 0.9));
+}
+
+/* red flare when the external-content node turns hostile */
+.flare-red {
+  animation: flarered 0.9s ease-out 1;
+}
+@keyframes flarered {
+  0% {
+    filter: drop-shadow(0 0 2px rgba(248, 113, 113, 0.4));
+  }
+  35% {
+    filter: drop-shadow(0 0 22px rgba(239, 68, 68, 1));
+  }
+  100% {
+    filter: drop-shadow(0 0 9px rgba(248, 113, 113, 0.9));
+  }
+}
+
+/* attack badge / path shake */
+.anim-shake {
+  animation: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-3px);
+  }
+  40%,
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+/* status pill pulse for running */
+.pill-pulse {
+  animation: pillpulse 1.5s ease-in-out infinite;
+}
+@keyframes pillpulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* timeline row flash (audit citation link) */
+.row-flash {
+  animation: rowflash 0.9s ease-in-out 3;
+}
+@keyframes rowflash {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  45% {
+    background-color: rgba(34, 211, 238, 0.22);
+  }
+}
+
+/* approval card slide-in */
+.card-in {
+  animation: slidein 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) 1;
+}
+@keyframes slidein {
+  from {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* toast pop */
+.toast-in {
+  animation: toastin 0.3s ease-out 1;
+}
+@keyframes toastin {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* metric value tick highlight */
+.tick-flash {
+  animation: tickflash 0.6s ease-out 1;
+}
+@keyframes tickflash {
+  0% {
+    color: #67e8f9;
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.9);
+  }
+  100% {
+    text-shadow: none;
+  }
+}

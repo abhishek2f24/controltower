@@ -1,0 +1,7 @@
+# ControlTower demo workload — pinned (verified on Python 3.13, Windows)
+# Microsoft AutoGen (modern agentchat line) + OpenAI-compatible client for GitHub Models
+autogen-agentchat==0.7.5
+autogen-core==0.7.5
+autogen-ext[openai]==0.7.5
+requests==2.34.2
+pytest==9.0.3
